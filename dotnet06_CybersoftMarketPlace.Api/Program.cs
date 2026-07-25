@@ -2,6 +2,7 @@ using System.Security.Claims;
 using System.Text;
 using Infrastructure.Models;
 using Infrastructure.Repositories;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
@@ -43,6 +44,15 @@ builder.Services.AddSwaggerGen(options =>
         In = ParameterLocation.Header,
         Description = "Nhập token JWT vào ô dưới đây"
     });
+
+     // Áp scheme cho toàn bộ endpoint -> hiện icon ổ khóa và tự gắn header Authorization khi gọi API
+    options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
+    {
+        {
+            new OpenApiSecuritySchemeReference("Bearer", document),
+            new List<string>()
+        }
+    });
 }
 );
 
@@ -72,6 +82,9 @@ builder.Services.AddAuthentication("Bearer").AddJwtBearer(options =>
 
 
 //DI ef 
+//bật proxies
+
+string connectionString =builder.Configuration.GetConnectionString("DBConnectionstring");
 builder.Services.AddDbContext<CybersoftMarketPlaceContext>();
 
 
@@ -93,6 +106,8 @@ builder.Services.AddScoped<IRatingRepository, RatingRepository>();
 builder.Services.AddScoped<IRoleRepository, RoleRepository>();
 builder.Services.AddScoped<IShopRepository, ShopRepository>();
 builder.Services.AddScoped<IUserRoleRepository, UserRoleRepository>();
+//di jwt service
+builder.Services.AddScoped<JwtAuthService>();
 
 //DI UnitOfWork
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();

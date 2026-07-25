@@ -3,6 +3,9 @@ var builder = WebApplication.CreateBuilder(args);
 //DI blazor page service
 builder.Services.AddRazorPages();
 builder.Services.AddServerSideBlazor();
+//Di blazor local storage service
+builder.Services.AddLocalStorageServices();
+
 
 
 
@@ -15,6 +18,7 @@ builder.Services.AddHttpClient("CybersoftMarketplaceApi", client =>
 
 //DI Service State management
 builder.Services.AddScoped<ProductStateService>();
+builder.Services.AddScoped<UserStateService>();
 
 
 var app = builder.Build();

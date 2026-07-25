@@ -1,8 +1,9 @@
-using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
-using Infrastructure.Repositories;
-using Infrastructure.Models;
 using backend_netcore_dotnet06.Helper;  
+using Infrastructure.Models;
+using Infrastructure.Repositories;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 namespace dotnet06_CybersoftMarketPlace.Api.Controllers
 {
     [ApiController]
@@ -32,7 +33,27 @@ namespace dotnet06_CybersoftMarketPlace.Api.Controllers
         }
 
 
-  
-      
+        [HttpPost("Login")]
+        public async Task<IActionResult> Login(UserLoginDTO model)
+        {
+            HTTPResponseData<string>? response = await _userService.LoginUserAsync(model);
+            return StatusCode(response.statusCode, response);
+        }
+
+
+        [Authorize]
+        [HttpPost("getProfile")]
+        public async Task<IActionResult> GetProfile()
+        {
+            //Lấy token từ header Authorization
+            string token = HttpContext.Request.Headers["Authorization"].ToString().Replace("Bearer ", "");
+
+
+            HTTPResponseData<ProfileUserDTO>? response = await _userService.GetProfileAsync(token);
+            return StatusCode(response.statusCode, response);
+        }
+
+
+
     }
 }
