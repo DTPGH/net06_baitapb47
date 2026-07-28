@@ -1,7 +1,8 @@
+using Infrastructure.Models;
+using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.JSInterop;
 using static System.Net.WebRequestMethods;
-using Infrastructure.Models;
 public class UserStateService
 {
     private readonly ILocalStorageService _localStorageService;
@@ -9,11 +10,13 @@ public class UserStateService
     private readonly HttpClient _httpClient;
 
     public ProfileUserDTO? CurrentUser { get; private set; }
+    public readonly NavigationManager _navigationManager;
 
-    public UserStateService(ILocalStorageService localStorageService, IHttpClientFactory httpClientFactory)
+    public UserStateService(ILocalStorageService localStorageService, IHttpClientFactory httpClientFactory,NavigationManager nav)
     {
         _localStorageService = localStorageService;
         _httpClient = httpClientFactory.CreateClient("CybersoftMarketplaceApi");
+        _navigationManager = nav; //Service dùng để chuyển hướng trang
     }
 
     public Action OnChange { get; set; }
@@ -31,7 +34,13 @@ public class UserStateService
                 accessToken = responseData.DataResponse;
                 await _localStorageService.SetItemAsync("accessToken", accessToken);
                 _httpClient.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", accessToken);
+
+                //Gọi hàm getprofile khi đăng nhập
+                await GetProfileAsync();
+                _navigationManager.NavigateTo("/profile"); //Chuyển hướng về trang chủ sau khi đăng nhập thành công
+
                 StateHasChanged();
+                
             }
         }
     }

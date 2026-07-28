@@ -33,9 +33,14 @@ namespace dotnet06_CybersoftMarketPlace.Api.Controllers
             HTTPResponseData<List<ProductIndexPageDTO>>? response = await _productService.GetAllProductsAsync(keyword, pageIndex, pageSize);
             return StatusCode(response.statusCode, response);
         }
+        
 
+        [HttpGet("GetProductDetail/{productId}")]
 
-  
-      
+        public async Task<IActionResult> GetProductDetail(int productId)
+        {
+            HTTPResponseData<ProductDetailDTO>? response = await _productService.GetProductDetailAsync(productId);
+            return StatusCode(response.statusCode, response);
+        }
     }
 }

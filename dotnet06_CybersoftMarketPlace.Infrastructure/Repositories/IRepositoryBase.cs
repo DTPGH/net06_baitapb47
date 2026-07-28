@@ -1,7 +1,8 @@
+using System.Collections.Generic;
+using System.Linq.Expressions;
+using System.Threading.Tasks;
 using Infrastructure.Models;
 using Microsoft.EntityFrameworkCore;
-using System.Collections.Generic;
-using System.Threading.Tasks;
 public interface IRepositoryBase<T> where T : class
 {
     Task<IQueryable<T>> GetAllAsync();
@@ -14,6 +15,9 @@ public interface IRepositoryBase<T> where T : class
 
     Task<T> SingleOrDefault(System.Linq.Expressions.Expression<Func<T, bool>> predicate);
     Task<IQueryable<T>> Where(System.Linq.Expressions.Expression<Func<T, bool>> predicate);
+
+    IQueryable<T> WhereSql(System.Linq.Expressions.Expression<Func<T, bool>> predicate);
+    
 
 }
 
@@ -81,5 +85,10 @@ public class RepositoryBase<T> : IRepositoryBase<T> where T : class
     public async Task UpdateListItemsAsync(List<T> entities)
     {
         _dbSet.UpdateRange(entities);
+    }
+
+    public IQueryable<T> WhereSql(Expression<Func<T, bool>> predicate)
+    {
+        return _dbSet.Where(predicate);
     }
 }
