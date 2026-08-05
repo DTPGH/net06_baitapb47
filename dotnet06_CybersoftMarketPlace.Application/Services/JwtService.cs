@@ -45,6 +45,7 @@ public class JwtAuthService
         // Tạo danh sách các claims cho token
         var claims = new List<Claim>
         {
+            new Claim(JwtRegisteredClaimNames.Name, userModel.Id.ToString()), // Tên đầy đủ của người dùng
             new Claim("UserName", userModel.Username),               // Claim mặc định cho username
             // new Claim(ClaimTypes.Role, userLogin.Role),                   // Claim mặc định cho Role
             new Claim(JwtRegisteredClaimNames.Sub, userModel.Id.ToString()),   // Subject của token

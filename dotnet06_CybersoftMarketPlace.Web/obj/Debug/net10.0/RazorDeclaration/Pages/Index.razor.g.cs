@@ -129,7 +129,7 @@ IDisposable
         }
         #pragma warning restore 1998
 #nullable restore
-#line (33,8)-(50,1) "/Volumes/Cybersoft/dotnet06/dotnet06_cybersoftmarketplace/dotnet06_CybersoftMarketPlace.Web/Pages/Index.razor"
+#line (35,8)-(52,1) "/Volumes/Cybersoft/dotnet06/dotnet06_cybersoftmarketplace/dotnet06_CybersoftMarketPlace.Web/Pages/Index.razor"
 
 
 

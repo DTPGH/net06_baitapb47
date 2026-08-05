@@ -1,7 +1,9 @@
+using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 using Infrastructure.Models;
 using Infrastructure.Repositories;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.IdentityModel.Tokens;
@@ -45,7 +47,7 @@ builder.Services.AddSwaggerGen(options =>
         Description = "Nhập token JWT vào ô dưới đây"
     });
 
-     // Áp scheme cho toàn bộ endpoint -> hiện icon ổ khóa và tự gắn header Authorization khi gọi API
+    // Áp scheme cho toàn bộ endpoint -> hiện icon ổ khóa và tự gắn header Authorization khi gọi API
     options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
     {
         {
@@ -55,6 +57,27 @@ builder.Services.AddSwaggerGen(options =>
     });
 }
 );
+
+//Add userid token vào header Authorization khi gọi api
+// builder.Services.AddAuthentication(options =>
+// {
+//     options.DefaultAuthenticateScheme = Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerDefaults.AuthenticationScheme;
+//     options.DefaultChallengeScheme = Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerDefaults.AuthenticationScheme;
+// }).AddJwtBearer("Bearer", options =>
+// {
+//     // Cấu hình JWT Bearer ở đây nếu cần
+//     options.TokenValidationParameters = new()
+//     {
+//         ValidateIssuer = true,
+//         ValidateAudience = true,
+//         ValidateLifetime = true,
+//         ValidateIssuerSigningKey = true
+//     };
+// });
+
+
+
+
 
 //DI authentication - authorization = jwt
 var key = builder.Configuration["Jwt:Key"];           // Khóa bí mật để ký token
@@ -75,7 +98,25 @@ builder.Services.AddAuthentication("Bearer").AddJwtBearer(options =>
         ValidateLifetime = true, // Xác thực thời gian hết hạn của token
         ClockSkew = TimeSpan.Zero, // Bỏ qua độ trễ thời gian giữa server và client (ngăn lỗi thời gian)
         RoleClaimType = ClaimTypes.Role, // Ánh xạ claim role
-        NameClaimType = "UserName",
+        NameClaimType = JwtRegisteredClaimNames.Name, // Ánh xạ claim name qua httpContext.User.Identity.Name
+    };
+
+    //Cho phép SignalR gửi token qua query string ?access_token=...
+    //(client chạy trong trình duyệt không set được header Authorization trên WebSocket)
+    options.Events = new JwtBearerEvents
+    {
+        OnMessageReceived = context =>
+        {
+            var accessToken = context.Request.Query["access_token"];
+            var path = context.HttpContext.Request.Path;
+
+            if (!string.IsNullOrEmpty(accessToken) && path.StartsWithSegments("/cart-hub"))
+            {
+                context.Token = accessToken;
+            }
+
+            return Task.CompletedTask;
+        }
     };
 });
 
@@ -84,7 +125,7 @@ builder.Services.AddAuthentication("Bearer").AddJwtBearer(options =>
 //DI ef 
 //bật proxies
 
-string connectionString =builder.Configuration.GetConnectionString("DBConnectionstring");
+string connectionString = builder.Configuration.GetConnectionString("DBConnectionstring");
 builder.Services.AddDbContext<CybersoftMarketPlaceContext>();
 
 
@@ -116,6 +157,9 @@ builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 //DI Service
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IProductService, ProductService>();
+builder.Services.AddScoped<ICartService, CartService>();
+builder.Services.AddScoped<IOrderService, OrderService>();
+
 
 
 //Khai cors cho fe : http://localhost:5290
@@ -125,9 +169,14 @@ builder.Services.AddCors(options =>
     {
         builder.WithOrigins("http://localhost:5290") // Thay đổi URL của FE nếu cần
                .AllowAnyHeader()
+               .AllowCredentials()
                .AllowAnyMethod();
     });
 });
+
+//DI hub
+builder.Services.AddSignalR();
+
 
 var app = builder.Build();
 
@@ -142,13 +191,18 @@ app.UseSwaggerUI(options =>
 {
     options.SwaggerEndpoint("/swagger/v1/swagger.json", "My API V1");
     options.RoutePrefix = string.Empty; // Đặt Swagger UI tại root (http://localhost:<port>/)
-    
+
 });
 
 app.UseAuthentication(); //Xác thực (đăng nhập)
 app.UseAuthorization(); //Phân quyền
 app.UseStaticFiles();
 app.UseHttpsRedirection();
+
+//gọi hàm load ws server khi app starts
+app.MapHub<CartHub>("/cart-hub");
+
+
 
 
 app.Run();

@@ -10,6 +10,7 @@
         "dependencies": {
           "Blazor.LocalStorage": "10.0.0",
           "Microsoft.AspNetCore.OpenApi": "10.0.8",
+          "Microsoft.AspNetCore.SignalR.Client": "10.0.10",
           "dotnet06_CybersoftMarketPlace.Application": "1.0.0"
         },
         "runtime": {
@@ -88,6 +89,14 @@
           }
         }
       },
+      "Microsoft.AspNetCore.Http.Connections.Client/10.0.10": {
+        "runtime": {
+          "lib/net10.0/Microsoft.AspNetCore.Http.Connections.Client.dll": {
+            "assemblyVersion": "10.0.10.0",
+            "fileVersion": "10.0.1026.32716"
+          }
+        }
+      },
       "Microsoft.AspNetCore.OpenApi/10.0.8": {
         "dependencies": {
           "Microsoft.OpenApi": "2.0.0"
@@ -96,6 +105,26 @@
           "lib/net10.0/Microsoft.AspNetCore.OpenApi.dll": {
             "assemblyVersion": "10.0.8.0",
             "fileVersion": "10.0.826.23019"
+          }
+        }
+      },
+      "Microsoft.AspNetCore.SignalR.Client/10.0.10": {
+        "dependencies": {
+          "Microsoft.AspNetCore.Http.Connections.Client": "10.0.10",
+          "Microsoft.AspNetCore.SignalR.Client.Core": "10.0.10"
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.AspNetCore.SignalR.Client.dll": {
+            "assemblyVersion": "10.0.10.0",
+            "fileVersion": "10.0.1026.32716"
+          }
+        }
+      },
+      "Microsoft.AspNetCore.SignalR.Client.Core/10.0.10": {
+        "runtime": {
+          "lib/net10.0/Microsoft.AspNetCore.SignalR.Client.Core.dll": {
+            "assemblyVersion": "10.0.10.0",
+            "fileVersion": "10.0.1026.32716"
           }
         }
       },
@@ -497,12 +526,33 @@
       "path": "microsoft.aspnetcore.authentication.jwtbearer/10.0.10",
       "hashPath": "microsoft.aspnetcore.authentication.jwtbearer.10.0.10.nupkg.sha512"
     },
+    "Microsoft.AspNetCore.Http.Connections.Client/10.0.10": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-85adEQWKkB+d0fevCrToFlN99hhPfBPT7ZluCzrakxp8u63kKuA/5Wt9gRs0x6AMDOW6rOOJhh2TnCKlPeGq6g==",
+      "path": "microsoft.aspnetcore.http.connections.client/10.0.10",
+      "hashPath": "microsoft.aspnetcore.http.connections.client.10.0.10.nupkg.sha512"
+    },
     "Microsoft.AspNetCore.OpenApi/10.0.8": {
       "type": "package",
       "serviceable": true,
       "sha512": "sha512-cw24xHE2QaWwyEG9GQwFbjboyabub6Vd80DIItUGENzcQOa/BEnTrXsg2GADqWTmY/3ycqk9ToLGjgvF/VRlGA==",
       "path": "microsoft.aspnetcore.openapi/10.0.8",
       "hashPath": "microsoft.aspnetcore.openapi.10.0.8.nupkg.sha512"
+    },
+    "Microsoft.AspNetCore.SignalR.Client/10.0.10": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-g4MtTk+83S4phUGVvilHgKWa0gfX9qhnRQGIaeq7Kgz3MIAHkPt1h9XnlK3bRTPcsDVFuKhb7rKAtFvxl7NtDQ==",
+      "path": "microsoft.aspnetcore.signalr.client/10.0.10",
+      "hashPath": "microsoft.aspnetcore.signalr.client.10.0.10.nupkg.sha512"
+    },
+    "Microsoft.AspNetCore.SignalR.Client.Core/10.0.10": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-1y+34HyOpeSUkkKKaQdXARnYtQLObre7GJoPK3TYbQJYe5GqXamL17WuEroX7EBDWzmTCylSc8QNMXXerGiirw==",
+      "path": "microsoft.aspnetcore.signalr.client.core/10.0.10",
+      "hashPath": "microsoft.aspnetcore.signalr.client.core.10.0.10.nupkg.sha512"
     },
     "Microsoft.Bcl.AsyncInterfaces/8.0.0": {
       "type": "package",
