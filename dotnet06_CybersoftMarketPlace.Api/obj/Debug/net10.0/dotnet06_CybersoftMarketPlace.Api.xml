@@ -20,6 +20,15 @@
             <param name="model">Thông tin đăng ký của người dùng</param>
             <returns>Trả về kết quả đăng ký</returns>
         </member>
+        <member name="M:CybersoftMarketPlace.Api.Controllers.CategoryController.GetAllCategories(System.String,System.Int32,System.Int32)">
+            <summary>
+            Lấy danh sách danh mục  
+            </summary>
+            <param name="keyword"></param>
+            <param name="pageIndex"></param>
+            <param name="pageSize"></param>
+            <returns> Trả về danh sách danh mục </returns>
+        </member>
         <member name="T:Program">
             <summary>
             Auto-generated public partial Program class for top-level statement apps.

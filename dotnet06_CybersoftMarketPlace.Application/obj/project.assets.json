@@ -2279,24 +2279,31 @@
     ]
   },
   "packageFolders": {
-    "/Users/khai/.nuget/packages/": {}
+    "C:\\Users\\datmo\\.nuget\\packages\\": {},
+    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Volumes/Cybersoft/dotnet06/dotnet06_cybersoftmarketplace/dotnet06_CybersoftMarketPlace.Application/dotnet06_CybersoftMarketPlace.Application.csproj",
+      "projectUniqueName": "D:\\Cybersoft\\dotnet\\baitapb47\\dotnet06_cybersoftmarketplace\\dotnet06_CybersoftMarketPlace.Application\\dotnet06_CybersoftMarketPlace.Application.csproj",
       "projectName": "dotnet06_CybersoftMarketPlace.Application",
-      "projectPath": "/Volumes/Cybersoft/dotnet06/dotnet06_cybersoftmarketplace/dotnet06_CybersoftMarketPlace.Application/dotnet06_CybersoftMarketPlace.Application.csproj",
-      "packagesPath": "/Users/khai/.nuget/packages/",
-      "outputPath": "/Volumes/Cybersoft/dotnet06/dotnet06_cybersoftmarketplace/dotnet06_CybersoftMarketPlace.Application/obj/",
+      "projectPath": "D:\\Cybersoft\\dotnet\\baitapb47\\dotnet06_cybersoftmarketplace\\dotnet06_CybersoftMarketPlace.Application\\dotnet06_CybersoftMarketPlace.Application.csproj",
+      "packagesPath": "C:\\Users\\datmo\\.nuget\\packages\\",
+      "outputPath": "D:\\Cybersoft\\dotnet\\baitapb47\\dotnet06_cybersoftmarketplace\\dotnet06_CybersoftMarketPlace.Application\\obj\\",
       "projectStyle": "PackageReference",
+      "fallbackFolders": [
+        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+      ],
       "configFilePaths": [
-        "/Users/khai/.nuget/NuGet/NuGet.Config"
+        "C:\\Users\\datmo\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
         "net10.0"
       ],
       "sources": {
+        "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
@@ -2304,8 +2311,8 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {
-            "/Volumes/Cybersoft/dotnet06/dotnet06_cybersoftmarketplace/dotnet06_CybersoftMarketPlace.Infrastructure/dotnet06_CybersoftMarketPlace.Infrastructure.csproj": {
-              "projectPath": "/Volumes/Cybersoft/dotnet06/dotnet06_cybersoftmarketplace/dotnet06_CybersoftMarketPlace.Infrastructure/dotnet06_CybersoftMarketPlace.Infrastructure.csproj"
+            "D:\\Cybersoft\\dotnet\\baitapb47\\dotnet06_cybersoftmarketplace\\dotnet06_CybersoftMarketPlace.Infrastructure\\dotnet06_CybersoftMarketPlace.Infrastructure.csproj": {
+              "projectPath": "D:\\Cybersoft\\dotnet\\baitapb47\\dotnet06_cybersoftmarketplace\\dotnet06_CybersoftMarketPlace.Infrastructure\\dotnet06_CybersoftMarketPlace.Infrastructure.csproj"
             }
           }
         }
@@ -2356,7 +2363,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.300/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.302/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.CSharp": "(,4.7.32767]",
           "Microsoft.VisualBasic": "(,10.4.32767]",

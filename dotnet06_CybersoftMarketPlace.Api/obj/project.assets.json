@@ -4298,24 +4298,31 @@
     ]
   },
   "packageFolders": {
-    "/Users/khai/.nuget/packages/": {}
+    "C:\\Users\\datmo\\.nuget\\packages\\": {},
+    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Volumes/Cybersoft/dotnet06/dotnet06_cybersoftmarketplace/dotnet06_CybersoftMarketPlace.Api/dotnet06_CybersoftMarketPlace.Api.csproj",
+      "projectUniqueName": "D:\\Cybersoft\\dotnet\\baitapb47\\dotnet06_cybersoftmarketplace\\dotnet06_CybersoftMarketPlace.Api\\dotnet06_CybersoftMarketPlace.Api.csproj",
       "projectName": "dotnet06_CybersoftMarketPlace.Api",
-      "projectPath": "/Volumes/Cybersoft/dotnet06/dotnet06_cybersoftmarketplace/dotnet06_CybersoftMarketPlace.Api/dotnet06_CybersoftMarketPlace.Api.csproj",
-      "packagesPath": "/Users/khai/.nuget/packages/",
-      "outputPath": "/Volumes/Cybersoft/dotnet06/dotnet06_cybersoftmarketplace/dotnet06_CybersoftMarketPlace.Api/obj/",
+      "projectPath": "D:\\Cybersoft\\dotnet\\baitapb47\\dotnet06_cybersoftmarketplace\\dotnet06_CybersoftMarketPlace.Api\\dotnet06_CybersoftMarketPlace.Api.csproj",
+      "packagesPath": "C:\\Users\\datmo\\.nuget\\packages\\",
+      "outputPath": "D:\\Cybersoft\\dotnet\\baitapb47\\dotnet06_cybersoftmarketplace\\dotnet06_CybersoftMarketPlace.Api\\obj\\",
       "projectStyle": "PackageReference",
+      "fallbackFolders": [
+        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+      ],
       "configFilePaths": [
-        "/Users/khai/.nuget/NuGet/NuGet.Config"
+        "C:\\Users\\datmo\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
         "net10.0"
       ],
       "sources": {
+        "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
@@ -4323,11 +4330,11 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {
-            "/Volumes/Cybersoft/dotnet06/dotnet06_cybersoftmarketplace/dotnet06_CybersoftMarketPlace.Application/dotnet06_CybersoftMarketPlace.Application.csproj": {
-              "projectPath": "/Volumes/Cybersoft/dotnet06/dotnet06_cybersoftmarketplace/dotnet06_CybersoftMarketPlace.Application/dotnet06_CybersoftMarketPlace.Application.csproj"
+            "D:\\Cybersoft\\dotnet\\baitapb47\\dotnet06_cybersoftmarketplace\\dotnet06_CybersoftMarketPlace.Application\\dotnet06_CybersoftMarketPlace.Application.csproj": {
+              "projectPath": "D:\\Cybersoft\\dotnet\\baitapb47\\dotnet06_cybersoftmarketplace\\dotnet06_CybersoftMarketPlace.Application\\dotnet06_CybersoftMarketPlace.Application.csproj"
             },
-            "/Volumes/Cybersoft/dotnet06/dotnet06_cybersoftmarketplace/dotnet06_CybersoftMarketPlace.Infrastructure/dotnet06_CybersoftMarketPlace.Infrastructure.csproj": {
-              "projectPath": "/Volumes/Cybersoft/dotnet06/dotnet06_cybersoftmarketplace/dotnet06_CybersoftMarketPlace.Infrastructure/dotnet06_CybersoftMarketPlace.Infrastructure.csproj"
+            "D:\\Cybersoft\\dotnet\\baitapb47\\dotnet06_cybersoftmarketplace\\dotnet06_CybersoftMarketPlace.Infrastructure\\dotnet06_CybersoftMarketPlace.Infrastructure.csproj": {
+              "projectPath": "D:\\Cybersoft\\dotnet\\baitapb47\\dotnet06_cybersoftmarketplace\\dotnet06_CybersoftMarketPlace.Infrastructure\\dotnet06_CybersoftMarketPlace.Infrastructure.csproj"
             }
           }
         }
@@ -4419,7 +4426,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.300/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.302/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.AspNetCore": "(,10.0.32767]",
           "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",
