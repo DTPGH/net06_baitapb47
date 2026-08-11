@@ -29,6 +29,13 @@
             <param name="pageSize"></param>
             <returns> Trả về danh sách danh mục </returns>
         </member>
+        <member name="M:CybersoftMarketPlace.Api.Controllers.CategoryController.CreateCategory(CategoryCreateDTO)">
+            <summary>
+            Tạo danh mục mới
+            </summary>
+            <param name="categoryCreateDTO"></param>
+            <returns> Trả về thông báo thành công hoặc thất bại </returns>
+        </member>
         <member name="T:Program">
             <summary>
             Auto-generated public partial Program class for top-level statement apps.

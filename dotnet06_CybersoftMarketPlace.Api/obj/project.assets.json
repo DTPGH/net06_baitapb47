@@ -4330,8 +4330,8 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {
-            "D:\\Cybersoft\\dotnet\\baitapb47\\dotnet06_cybersoftmarketplace\\dotnet06_CybersoftMarketPlace.Application\\dotnet06_CybersoftMarketPlace.Application.csproj": {
-              "projectPath": "D:\\Cybersoft\\dotnet\\baitapb47\\dotnet06_cybersoftmarketplace\\dotnet06_CybersoftMarketPlace.Application\\dotnet06_CybersoftMarketPlace.Application.csproj"
+            "d:\\Cybersoft\\dotnet\\baitapb47\\dotnet06_cybersoftmarketplace\\dotnet06_CybersoftMarketPlace.Application\\dotnet06_CybersoftMarketPlace.Application.csproj": {
+              "projectPath": "d:\\Cybersoft\\dotnet\\baitapb47\\dotnet06_cybersoftmarketplace\\dotnet06_CybersoftMarketPlace.Application\\dotnet06_CybersoftMarketPlace.Application.csproj"
             },
             "D:\\Cybersoft\\dotnet\\baitapb47\\dotnet06_cybersoftmarketplace\\dotnet06_CybersoftMarketPlace.Infrastructure\\dotnet06_CybersoftMarketPlace.Infrastructure.csproj": {
               "projectPath": "D:\\Cybersoft\\dotnet\\baitapb47\\dotnet06_cybersoftmarketplace\\dotnet06_CybersoftMarketPlace.Infrastructure\\dotnet06_CybersoftMarketPlace.Infrastructure.csproj"

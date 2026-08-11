@@ -28,4 +28,20 @@ public class CategoryController : ControllerBase
         var response = await _categoryService.GetAllCategoriesAsync(keyword, pageIndex, pageSize);
         return Ok(response);
     }
+
+    /// <summary>
+    /// Tạo danh mục mới
+    /// </summary>
+    /// <param name="categoryCreateDTO"></param>
+    /// <returns> Trả về thông báo thành công hoặc thất bại </returns>
+    
+    [ProducesResponseType(StatusCodes.Status201Created, Type = typeof(HTTPResponseData<string>))]
+    [ProducesResponseType(StatusCodes.Status400BadRequest, Type = typeof(HTTPResponseData<string>))]
+    // [Authorize(Roles = "Admin")]
+    [HttpPost]
+    public async Task<IActionResult> CreateCategory([FromBody] CategoryCreateDTO categoryCreateDTO)
+    {
+        var response = await _categoryService.CreateCategoryAsync(categoryCreateDTO);
+        return StatusCode(response.statusCode, response);
+    }
 }

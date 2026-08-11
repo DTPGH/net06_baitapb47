@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("dotnet06_CybersoftMarketPlace.Application")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b09ff69c587d06ccfd70018b235b843f463424fc")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5739ea36692952890ad182949b57a84f9741ba22")]
 [assembly: System.Reflection.AssemblyProductAttribute("dotnet06_CybersoftMarketPlace.Application")]
 [assembly: System.Reflection.AssemblyTitleAttribute("dotnet06_CybersoftMarketPlace.Application")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
